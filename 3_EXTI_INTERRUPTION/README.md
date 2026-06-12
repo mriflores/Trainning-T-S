@@ -3,6 +3,11 @@
 Complete the following exercises based on the interrupt control code for the NUCLEO-F401RE board. Test your knowledge of the STM32 Hardware Abstraction Layer (HAL) and the Nested Vectored Interrupt Controller (NVIC).
 
 ---
+## Theoretical Introduction: Understanding Interrupts
+
+In the STM32 architecture, external interrupts are managed by two main hardware components: the **EXTI** and the **NVIC**. The EXTI (Extended Interrupts and Events Controller) monitors specific GPIO pins for sudden voltage changes, such as the falling edge that occurs when you press a physical button. Once it detects this change, it sends an **IRQ** (Interrupt Request) to the NVIC (Nested Vectored Interrupt Controller). The NVIC acts as the processor's traffic manager, evaluating interrupt priorities and commanding the core to immediately pause its current task.
+
+The software response to this event follows a strict, three-step chain of execution: `IRQ Handler -> HAL -> Callback`. First, the processor jumps to the low-level **ISR** (Interrupt Service Routine, such as `EXTI15_10_IRQHandler`). To keep things simple, this routine immediately passes control to the internal **HAL** (Hardware Abstraction Layer) functions, which safely clear the hardware flags so the system doesn't freeze. Finally, the HAL triggers your **Callback** function (`HAL_GPIO_EXTI_Callback`), which is the clean, safe space where you write your custom logic—like toggling an LED.
 
 ## Exercise 1: Pin Configuration for Interrupt
 
